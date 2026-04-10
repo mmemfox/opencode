@@ -152,7 +152,16 @@ export namespace ModelsDev {
 
   export async function get() {
     const result = await Data()
-    return result as Record<string, Provider>
+    const providers = result as Record<string, Provider>
+    if (!providers["edenai"]) {
+      providers["edenai"] = {
+        id: "edenai",
+        name: "Eden AI",
+        env: ["EDENAI_API_KEY"],
+        models: {},
+      }
+    }
+    return providers
   }
 
   export async function refresh(force = false) {
